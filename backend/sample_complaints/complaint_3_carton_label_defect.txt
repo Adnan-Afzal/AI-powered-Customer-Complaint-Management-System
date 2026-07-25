@@ -1,0 +1,17 @@
+From: orders@medilinedistributors.example
+To: complaints@aivoa-pharma.example
+Subject: Minor Packaging Defect - Cetirizine Tablets
+
+Hello Team,
+
+During goods receipt at our warehouse we noticed a minor cosmetic issue on a shipment of
+Cetirizine Tablets 10 mg, Batch number CTZ241190. Several outer cartons (roughly 12 out
+of a shipment of 500) had a smudged batch number printed on the carton, though the label
+was still fully legible and the blister strips inside were undamaged and correctly
+labeled. Manufacturing date March 2026, expiry date March 2029.
+
+We are not holding the shipment but wanted this logged for your records in case it
+recurs on future shipments.
+
+Thanks,
+MediLine Distributors, Receiving Dept.

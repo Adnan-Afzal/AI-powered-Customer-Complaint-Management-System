@@ -1,0 +1,20 @@
+From: quality@apollopharmacy.example
+To: complaints@aivoa-pharma.example
+Subject: Product Quality Complaint - Discolored Capsules
+
+Dear Quality Assurance Team,
+
+Apollo Pharmacy is reporting a product quality issue observed during routine stock
+verification at our Hyderabad outlet.
+
+We found discolored capsules in a strip of Amoxicillin Capsules 500 mg, Batch number
+AMX240602. Approximately 8 capsules out of a 100-capsule pack showed a yellowish-brown
+discoloration compared to the normal off-white color of the remaining capsules in the
+same strip. Manufacturing date printed on the carton is March 2026 and the expiry date
+is February 2028.
+
+No other packs from the same batch have been opened for inspection yet. Please advise
+on further action and log this complaint for investigation.
+
+Regards,
+Apollo Pharmacy Quality Desk

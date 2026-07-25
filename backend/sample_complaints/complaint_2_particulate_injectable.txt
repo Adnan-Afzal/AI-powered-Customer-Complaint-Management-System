@@ -1,0 +1,20 @@
+From: pharmacovigilance@stmarys-hospital.example
+To: complaints@aivoa-pharma.example
+Subject: Urgent - Foreign Particulate Matter Observed in Injectable Vial
+
+To Whom It May Concern,
+
+Our hospital pharmacy is reporting an urgent quality complaint. During preparation for
+patient administration, a nurse in our ICU observed visible foreign particulate matter
+floating in a vial of Ceftriaxone for Injection 1g, Batch number CFX250114. The vial was
+not administered to the patient and has been quarantined along with 3 remaining vials
+from the same box.
+
+Manufacturing date: January 2025. Expiry date: December 2026.
+
+Given the sterile, injectable nature of this product, we are treating this as a
+high-priority safety concern and request immediate investigation and a response on
+containment actions (e.g. batch recall assessment).
+
+Regards,
+St. Mary's Hospital Pharmacovigilance Officer
