@@ -55,10 +55,10 @@ The form is organized the way a real complaint intake record is:
                                                             ┌──────────────────────────────┐
                                                             │      LangGraph pipeline       │
                                                             │                                │
-                                                            │  extract_fields (gemma2-9b-it) │
+                                                            │  extract_fields (llama-3.1-8b-instant) │
                                                             │        │                       │
                                                             │  classify_site_block           │
-                                                            │  (gemma2-9b-it)                │
+                                                            │  (llama-3.1-8b-instant)        │
                                                             │        │                       │
                                                             │  synthesize_defect_summary      │
                                                             │  (llama-3.3-70b-versatile)      │
@@ -76,9 +76,11 @@ The form is organized the way a real complaint intake record is:
 
 **Why two different models?** Extraction and classification are pattern-matching
 tasks (pull a batch number out of text, pick one of 5 fixed site names) - a
-small, fast model (`gemma2-9b-it`) handles these well and cheaply. Writing a
+small, fast model (`llama-3.1-8b-instant`) handles these well and cheaply. Writing a
 formal GMP-style defect narrative and judging risk severity benefit from a
 stronger reasoning model, so those two nodes use `llama-3.3-70b-versatile`.
+(See section 6 for a note on why this isn't `gemma2-9b-it`, the model
+originally specified in the assessment brief.)
 
 **Why LangGraph specifically?** Each step is its own node with its own typed
 state, so the pipeline is inspectable and testable step-by-step (you can unit
@@ -93,7 +95,7 @@ already-closed batches, or a human-in-the-loop interrupt before submission.
 | Frontend       | React 18, Redux Toolkit, Vite, Inter (Google Fonts)     |
 | Backend        | Python, FastAPI                                         |
 | AI orchestration | LangGraph                                             |
-| LLMs           | Groq - `gemma2-9b-it` (extraction/classification), `llama-3.3-70b-versatile` (synthesis/risk) |
+| LLMs           | Groq - `llama-3.1-8b-instant` (extraction/classification), `llama-3.3-70b-versatile` (synthesis/risk) |
 | Database       | PostgreSQL (via SQLAlchemy; MySQL is a one-line swap - see below) |
 
 ## 4. Repository structure
@@ -193,6 +195,13 @@ Postgres.
 
 ## 6. Design notes & assumptions
 
+- **Model substitution note**: the assessment brief specifies `gemma2-9b-it`
+  for the fast extraction/classification steps. Groq has since decommissioned
+  that model and officially recommends `llama-3.1-8b-instant` as its direct
+  replacement (same speed/price tier, newer quality) - see
+  <https://console.groq.com/docs/deprecations>. `GROQ_MODEL_EXTRACTION` in
+  `app/config.py` is set accordingly; swap it back to `gemma2-9b-it` in one
+  line if it's ever un-deprecated.
 - **No OCR/production-grade PDF parsing** - per the assessment brief, this
   isn't required. The copilot accepts pasted text or plain-text file uploads
   (`.txt`/`.eml`); a real PDF/scanned-image intake would sit in front of this
@@ -238,3 +247,13 @@ git push -u origin main
 
 (`.env` files are already excluded via `.gitignore` - don't commit your real
 Groq API key.)
+
+**Already pushed once and just need to update the repo (e.g. after this README
+edit)?** You don't need `git init`/`remote add` again - from inside the project
+folder:
+
+```bash
+git add .
+git commit -m "Update README: document Groq model substitution"
+git push
+```
