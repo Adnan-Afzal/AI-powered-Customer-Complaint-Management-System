@@ -1,4 +1,4 @@
-# AIVOA - AI-Powered Customer Complaint Management System
+# AI-Powered Customer Complaint Management System
 
 An AI-assisted **Customer Complaint** module for a pharmaceutical API/FDF (Active
 Pharmaceutical Ingredient / Finished Dose Form) manufacturer's Quality Management
