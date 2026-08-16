@@ -1,4 +1,4 @@
-# AI-Powered Customer Complaint Management System
+# AI-Powered Pharmaceutical Customer Complaint Management System
 
 An AI-assisted **Customer Complaint** module for a pharmaceutical API/FDF (Active
 Pharmaceutical Ingredient / Finished Dose Form) manufacturer's Quality Management
@@ -7,8 +7,6 @@ report, etc.), and an AI copilot - built with **LangGraph** and running on **Gro
 - extracts the structured fields, classifies the impacted facility area, drafts a
 formal defect description, and runs a preliminary risk assessment, all shown live
 in the form on the left.
-
-> Built for the AIVOA Round 1 Full Stack Developer Assessment.
 
 ---
 
@@ -47,7 +45,7 @@ The form is organized the way a real complaint intake record is:
 │  React + Redux Toolkit (SPA) │ ───────────────────────▶ │        FastAPI backend       │
 │                              │ ◀─────────────────────── │                              │
 │  - ComplaintForm (3 sections)│                          │  /api/complaints/extract     │
-│  - AIVOACopilot (chat panel) │                          │  /api/complaints (CRUD)      │
+│  - QACopilot (chat panel)   │                          │  /api/complaints (CRUD)      │
 └─────────────────────────────┘                          │  /api/complaints/site-blocks │
                                                             └───────────────┬──────────────┘
                                                                             │
@@ -58,7 +56,7 @@ The form is organized the way a real complaint intake record is:
                                                             │  extract_fields (llama-3.1-8b-instant) │
                                                             │        │                       │
                                                             │  classify_site_block           │
-                                                            │  (llama-3.1-8b-instant)        │
+                                                            │  (llama-3.1-8b-instant)  │
                                                             │        │                       │
                                                             │  synthesize_defect_summary      │
                                                             │  (llama-3.3-70b-versatile)      │
@@ -79,8 +77,6 @@ tasks (pull a batch number out of text, pick one of 5 fixed site names) - a
 small, fast model (`llama-3.1-8b-instant`) handles these well and cheaply. Writing a
 formal GMP-style defect narrative and judging risk severity benefit from a
 stronger reasoning model, so those two nodes use `llama-3.3-70b-versatile`.
-(See section 6 for a note on why this isn't `gemma2-9b-it`, the model
-originally specified in the assessment brief.)
 
 **Why LangGraph specifically?** Each step is its own node with its own typed
 state, so the pipeline is inspectable and testable step-by-step (you can unit
@@ -101,7 +97,7 @@ already-closed batches, or a human-in-the-loop interrupt before submission.
 ## 4. Repository structure
 
 ```
-aivoa-complaint-system/
+pharma-complaint-management-system/
 ├── docker-compose.yml          # Local Postgres for development
 ├── backend/
 │   ├── requirements.txt
@@ -134,7 +130,7 @@ aivoa-complaint-system/
             ├── FormField.jsx
             ├── StatusBadge.jsx
             ├── sections/         # The 3 form sections
-            └── copilot/          # The AIVOA Copilot chat panel
+            └── copilot/          # The QA Copilot chat panel
 ```
 
 ## 5. Setup & running it locally
@@ -154,7 +150,7 @@ docker compose up -d
 ```
 
 This starts a Postgres container (see `docker-compose.yml`) with a database
-called `aivoa_complaints`, matching the default `DATABASE_URL` below.
+called `pharma_complaints`, matching the default `DATABASE_URL` below.
 
 ### 5.3 Backend
 
@@ -195,15 +191,13 @@ Postgres.
 
 ## 6. Design notes & assumptions
 
-- **Model substitution note**: the assessment brief specifies `gemma2-9b-it`
-  for the fast extraction/classification steps. Groq has since decommissioned
-  that model and officially recommends `llama-3.1-8b-instant` as its direct
-  replacement (same speed/price tier, newer quality) - see
+- **Model substitution note**: Groq has decommissioned `gemma2-9b-it` and
+  officially recommends `llama-3.1-8b-instant` as its direct replacement
+  (same speed/price tier, newer quality) - see
   <https://console.groq.com/docs/deprecations>. `GROQ_MODEL_EXTRACTION` in
-  `app/config.py` is set accordingly; swap it back to `gemma2-9b-it` in one
-  line if it's ever un-deprecated.
-- **No OCR/production-grade PDF parsing** - per the assessment brief, this
-  isn't required. The copilot accepts pasted text or plain-text file uploads
+  `app/config.py` is set accordingly.
+- **No OCR/production-grade PDF parsing** - this is intentionally out of
+  scope for now. The copilot accepts pasted text or plain-text file uploads
   (`.txt`/`.eml`); a real PDF/scanned-image intake would sit in front of this
   as a text-extraction step feeding the same `/api/complaints/extract`
   endpoint.
@@ -216,7 +210,7 @@ Postgres.
   complaint starts at "Pending Triage" regardless of AI risk output, matching
   how a real QA team would still manually confirm the disposition.
 - **MySQL instead of Postgres**: change `DATABASE_URL` in `backend/.env` to
-  e.g. `mysql+pymysql://user:password@localhost:3306/aivoa_complaints`, add
+  e.g. `mysql+pymysql://user:password@localhost:3306/pharma_complaints`, add
   `pymysql` to `requirements.txt`, and swap the `UUID` column type in
   `app/models.py` for a `CHAR(36)`/`String` column (MySQL has no native UUID
   type) - everything else is unchanged.
@@ -236,10 +230,10 @@ Full interactive schema: `http://localhost:8000/docs` once the backend is runnin
 ## 8. Pushing this to your own GitHub repository
 
 ```bash
-cd aivoa-complaint-system
+cd pharma-complaint-management-system
 git init
 git add .
-git commit -m "AIVOA customer complaint management system"
+git commit -m "Pharma complaint management system"
 git branch -M main
 git remote add origin https://github.com/<your-username>/<your-repo-name>.git
 git push -u origin main
@@ -248,12 +242,11 @@ git push -u origin main
 (`.env` files are already excluded via `.gitignore` - don't commit your real
 Groq API key.)
 
-**Already pushed once and just need to update the repo (e.g. after this README
-edit)?** You don't need `git init`/`remote add` again - from inside the project
-folder:
+**Already pushed once and just need to update the repo?** You don't need
+`git init`/`remote add` again - from inside the project folder:
 
 ```bash
 git add .
-git commit -m "Update README: document Groq model substitution"
+git commit -m "Update project"
 git push
 ```

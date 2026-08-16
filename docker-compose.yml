@@ -1,16 +1,16 @@
 services:
   postgres:
     image: postgres:16-alpine
-    container_name: aivoa-postgres
+    container_name: pharma-postgres
     restart: unless-stopped
     environment:
-      POSTGRES_USER: aivoa
-      POSTGRES_PASSWORD: aivoa_password
-      POSTGRES_DB: aivoa_complaints
+      POSTGRES_USER: pharmaqms
+      POSTGRES_PASSWORD: pharma_password
+      POSTGRES_DB: pharma_complaints
     ports:
       - "5432:5432"
     volumes:
-      - aivoa_pgdata:/var/lib/postgresql/data
+      - pharma_pgdata:/var/lib/postgresql/data
 
 volumes:
-  aivoa_pgdata:
+  pharma_pgdata:

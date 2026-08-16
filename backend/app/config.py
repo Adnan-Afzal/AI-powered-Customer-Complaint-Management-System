@@ -22,7 +22,7 @@ class Settings(BaseSettings):
     GROQ_MODEL_REASONING: str = "llama-3.3-70b-versatile"
 
     # --- Database ---
-    DATABASE_URL: str = "postgresql+psycopg2://aivoa:aivoa_password@localhost:5432/aivoa_complaints"
+    DATABASE_URL: str = "postgresql+psycopg2://pharmaqms:pharma_password@localhost:5432/pharma_complaints"
 
     # --- CORS ---
     FRONTEND_ORIGIN: str = "http://localhost:5173"

@@ -8,7 +8,7 @@ from app.routers import complaints
 settings = get_settings()
 
 app = FastAPI(
-    title="AIVOA Customer Complaint Management API",
+    title="Pharmaceutical Complaint Management API",
     description="AI-assisted customer complaint intake for API & FDF Quality Assurance.",
     version="1.0.0",
 )
@@ -29,7 +29,7 @@ def on_startup():
 
 @app.get("/")
 def health_check():
-    return {"status": "ok", "service": "aivoa-complaint-management-api"}
+    return {"status": "ok", "service": "pharma-complaint-management-api"}
 
 
 app.include_router(complaints.router)

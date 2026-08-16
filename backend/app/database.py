@@ -3,7 +3,7 @@ SQLAlchemy engine + session management.
 
 Works with PostgreSQL out of the box (see docker-compose.yml). Swapping to
 MySQL only requires changing DATABASE_URL, e.g.:
-  mysql+pymysql://user:password@localhost:3306/aivoa_complaints
+  mysql+pymysql://user:password@localhost:3306/pharma_complaints
 """
 
 from sqlalchemy import create_engine
